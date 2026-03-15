@@ -1,0 +1,125 @@
+/* utils.module.css — Estilos de utilidades y helpers visuales */
+
+/* ── Formato de moneda ───────────────────────────────────── */
+.currency {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.currency.positive { color: var(--color-success); }
+.currency.negative { color: var(--color-danger); }
+.currency.neutral  { color: var(--color-text-secondary); }
+
+/* ── Fechas ──────────────────────────────────────────────── */
+.dateChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.dateChip svg { flex-shrink: 0; }
+
+/* ── Texto truncado ──────────────────────────────────────── */
+.truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+  display: block;
+}
+
+/* ── Exportar / Descargar ────────────────────────────────── */
+.downloadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.downloadBtn:hover {
+  background: var(--color-success);
+  color: white;
+  border-color: transparent;
+}
+
+/* ── Copy to clipboard ───────────────────────────────────── */
+.copyable {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 2px 4px;
+  transition: var(--transition);
+}
+
+.copyable:hover {
+  background: var(--color-surface-2);
+}
+
+.copyFeedback {
+  font-size: 0.72rem;
+  color: var(--color-success);
+  animation: fadeOut 1.5s ease forwards;
+}
+
+@keyframes fadeOut {
+  0%  { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ── ID / Código visual ──────────────────────────────────── */
+.codeTag {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  color: var(--color-primary-light);
+}
+
+/* ── Separador con texto ─────────────────────────────────── */
+.dividerText {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dividerText::before,
+.dividerText::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* ── Highlight de búsqueda ───────────────────────────────── */
+.highlight {
+  background: rgba(232, 93, 38, 0.18);
+  color: var(--color-accent);
+  border-radius: 2px;
+  padding: 0 2px;
+  font-weight: 600;
+}

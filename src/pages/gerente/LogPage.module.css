@@ -1,0 +1,164 @@
+.page { display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Header con filtros ──────────────────────────────────── */
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.count {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filtroSelect {
+  height: 32px; padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-surface);
+  color: var(--color-text); font-size: 0.82rem;
+  cursor: pointer; outline: none;
+}
+.filtroSelect:hover { border-color: var(--color-primary-light); }
+
+.refreshBtn {
+  width: 32px; height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.refreshBtn:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+/* ── Carga / vacío / error ───────────────────────────────── */
+.loading {
+  padding: 48px; text-align: center;
+  color: var(--color-text-secondary); font-size: 0.875rem;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+
+.spinner {
+  width: 24px; height: 24px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary-light);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty {
+  padding: 48px; text-align: center;
+  color: var(--color-text-secondary); font-size: 0.875rem;
+}
+
+.errorBanner {
+  margin: 0 20px 12px; padding: 12px 16px;
+  background: rgba(192,57,43,0.08); border: 1px solid rgba(192,57,43,0.2);
+  border-radius: var(--border-radius); color: var(--color-danger); font-size: 0.875rem;
+}
+
+/* ── Timeline ────────────────────────────────────────────── */
+.timeline {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.entry {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.entry::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 16px; bottom: 0;
+  width: 1px;
+  background: var(--color-border);
+}
+
+.entry:last-child::before { display: none; }
+
+.dot {
+  width: 15px; height: 15px;
+  border-radius: 50%; flex-shrink: 0;
+  margin-top: 4px; border: 2px solid;
+}
+
+.create { background: rgba(26,156,91,0.15);  border-color: var(--color-success); }
+.update { background: rgba(37,99,168,0.15);  border-color: var(--color-primary-light); }
+.delete { background: rgba(192,57,43,0.15);  border-color: var(--color-danger); }
+.export { background: rgba(212,135,10,0.15); border-color: var(--color-warning); }
+.login  { background: var(--color-border);   border-color: var(--color-text-muted); }
+.logout { background: var(--color-border);   border-color: var(--color-text-muted); }
+.error  { background: rgba(192,57,43,0.15);  border-color: var(--color-danger); }
+
+.content { flex: 1; }
+
+.top {
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 3px;
+}
+
+.user { font-weight: 600; font-size: 0.875rem; color: var(--color-text); }
+
+.modulo {
+  font-size: 0.72rem; padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--color-surface-2);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.time { font-size: 0.75rem; color: var(--color-text-muted); margin-left: auto; }
+
+.accion { font-size: 0.875rem; color: var(--color-text); }
+
+.detalle { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 2px; }
+
+.ip {
+  font-size: 0.75rem; color: var(--color-text-muted);
+  margin-top: 2px; font-family: var(--font-mono);
+}
+
+.fallido {
+  font-size: 0.75rem; color: var(--color-danger);
+  margin-top: 3px; font-weight: 600;
+}
+
+/* ── Paginación ──────────────────────────────────────────── */
+.paginacion {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; padding: 16px 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.pageInfo { font-size: 0.875rem; color: var(--color-text-secondary); }
+
+@media (max-width: 600px) {
+  .headerRow { flex-direction: column; align-items: flex-start; }
+  .filtros   { width: 100%; }
+  .filtroSelect { flex: 1; }
+}

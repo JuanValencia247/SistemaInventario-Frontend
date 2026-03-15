@@ -1,0 +1,145 @@
+.page { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── Alertas globales ────────────────────────────────────── */
+.alertRow { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.alerta {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: var(--border-radius-lg);
+  font-size: 0.875rem; font-weight: 500;
+}
+
+.alertaDanger  { background: rgba(192,57,43,0.08); border: 1px solid rgba(192,57,43,0.2); color: var(--color-danger); }
+.alertaWarning { background: rgba(212,135,10,0.08); border: 1px solid rgba(212,135,10,0.2); color: var(--color-warning); }
+
+.alertaNum {
+  font-family: var(--font-display);
+  font-size: 1.4rem; font-weight: 800; line-height: 1;
+}
+
+/* ── Tabs ────────────────────────────────────────────────── */
+.tabs { display: flex; gap: 8px; }
+
+.tab {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--border-radius);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-weight: 500; font-size: 0.875rem;
+  cursor: pointer; transition: var(--transition);
+}
+
+.tab:hover { background: var(--color-surface-2); }
+
+.tabActive { color: white !important; border-color: transparent !important; }
+.tabA.tabActive { background: #c0392b !important; }
+.tabB.tabActive { background: #e67e22 !important; }
+.tabC.tabActive { background: #1D9E75 !important; }
+
+.tabCount {
+  background: rgba(255,255,255,0.22);
+  border-radius: 99px; padding: 1px 7px;
+  font-size: 0.72rem; font-weight: 700;
+}
+.tab:not(.tabActive) .tabCount {
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+}
+
+/* Badge de alerta en tab */
+.tabAlerta {
+  background: #c0392b; color: white;
+  border-radius: 99px; padding: 1px 6px;
+  font-size: 0.65rem; font-weight: 800;
+  min-width: 16px; text-align: center;
+}
+
+/* ── Card header ─────────────────────────────────────────── */
+.cardHeaderRow {
+  display: flex; align-items: center;
+  justify-content: space-between; width: 100%; gap: 12px;
+}
+
+.valorTotal {
+  font-size: 0.82rem; color: var(--color-text-secondary); font-weight: 400;
+}
+.valorTotal strong { color: var(--color-text); }
+
+/* ── Descripción ─────────────────────────────────────────── */
+.catDesc {
+  padding: 12px 20px;
+  color: var(--color-text-secondary); font-size: 0.875rem;
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ── Estados carga / error / vacío ───────────────────────── */
+.loading, .empty {
+  padding: 48px; text-align: center;
+  color: var(--color-text-secondary); font-size: 0.875rem;
+}
+
+.errorBanner {
+  margin: 0 20px 12px; padding: 12px 16px;
+  background: rgba(192,57,43,0.08); border: 1px solid rgba(192,57,43,0.2);
+  border-radius: var(--border-radius); color: var(--color-danger); font-size: 0.875rem;
+}
+
+/* ── Tabla ───────────────────────────────────────────────── */
+.tableWrap { overflow-x: auto; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+
+.table th {
+  padding: 11px 16px; text-align: left;
+  font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  vertical-align: middle;
+}
+
+.table tr:last-child td { border-bottom: none; }
+.table tbody tr:hover   { background: var(--color-surface-2); transition: var(--transition); }
+
+/* Colores de fila por estado */
+.sinStock  td { background: rgba(192,57,43,0.04); }
+.stockBajo td { background: rgba(212,135,10,0.04); }
+
+/* Columnas especiales */
+.codigo { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-secondary); }
+.nombre { font-weight: 500; }
+
+.stockNum     { font-weight: 600; }
+.okNum        { color: var(--color-success); }
+.stockBajoNum { color: var(--color-warning); }
+.sinStockNum  { color: var(--color-danger); }
+
+.valorCell { font-family: var(--font-mono); font-size: 0.82rem; }
+
+/* ── Fila de totales ─────────────────────────────────────── */
+.totalRow td {
+  padding: 12px 16px;
+  background: var(--color-surface-2);
+  border-top: 2px solid var(--color-border);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.totalLabel { color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem; }
+.totalNum   { color: var(--color-text); }
+
+@media (max-width: 700px) {
+  .tabs { flex-wrap: wrap; }
+  .cardHeaderRow { flex-direction: column; align-items: flex-start; }
+}

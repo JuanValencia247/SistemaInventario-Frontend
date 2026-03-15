@@ -1,0 +1,117 @@
+.page { display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Resumen rápido ──────────────────────────────────────── */
+.statsRow {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.statCard {
+  flex: 1;
+  min-width: 130px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statSuccess { border-left: 3px solid var(--color-success); }
+.statNeutral { border-left: 3px solid var(--color-text-muted); }
+
+.statNum {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Header de la tabla ──────────────────────────────────── */
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.count {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+/* ── Estados ─────────────────────────────────────────────── */
+.loading {
+  padding: 48px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.errorBanner, .apiError {
+  margin: 0 20px 12px;
+  padding: 12px 16px;
+  background: rgba(192,57,43,0.08);
+  border: 1px solid rgba(192,57,43,0.2);
+  border-radius: var(--border-radius);
+  color: var(--color-danger);
+  font-size: 0.875rem;
+}
+
+.apiError { margin: 0 0 14px; }
+
+/* ── Grid del formulario ─────────────────────────────────── */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.fullWidth { grid-column: 1 / -1; }
+
+/* ── Detalle del proveedor ───────────────────────────────── */
+.detalleGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.detalleItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 14px;
+  background: var(--color-surface-2);
+  border-radius: var(--border-radius);
+}
+
+.detalleLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+.detalleValue {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+@media (max-width: 560px) {
+  .formGrid, .detalleGrid { grid-template-columns: 1fr; }
+  .fullWidth { grid-column: 1; }
+  .statsRow  { flex-direction: column; }
+}

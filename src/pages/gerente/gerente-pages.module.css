@@ -1,0 +1,199 @@
+/* gerente-pages.module.css — Estilos compartidos entre páginas del Gerente */
+
+/* ── Cabecera de sección ─────────────────────────────────── */
+.sectionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.sectionSubtitle {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 3px;
+}
+
+/* ── Filtros de tabla ────────────────────────────────────── */
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.filterChip:hover {
+  border-color: var(--color-primary-light);
+  color: var(--color-primary-light);
+}
+
+.filterChip.active {
+  background: var(--color-primary-light);
+  color: white;
+  border-color: transparent;
+}
+
+.filterChipClose {
+  font-size: 0.7rem;
+  opacity: 0.6;
+  margin-left: 2px;
+}
+
+/* ── Celda de imagen/avatar en tabla ─────────────────────── */
+.cellAvatar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatarCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.cellName {
+  font-weight: 500;
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.cellSub {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* ── Celda de monto con icono ────────────────────────────── */
+.montoCell {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.montoAlto   { color: var(--color-success); }
+.montoMedio  { color: var(--color-warning); }
+.montoBajo   { color: var(--color-text-secondary); }
+
+/* ── Stock indicator ─────────────────────────────────────── */
+.stockBar {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 80px;
+}
+
+.stockBarTrack {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.stockBarFill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.stockHigh   .stockBarFill { background: var(--color-success); }
+.stockMed    .stockBarFill { background: var(--color-warning); }
+.stockLow    .stockBarFill { background: var(--color-danger); }
+
+.stockValue {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+
+/* ── Acciones en fila ────────────────────────────────────── */
+.rowActions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.iconBtn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.8rem;
+}
+
+.iconBtn:hover           { background: var(--color-primary-light); color: white; border-color: transparent; }
+.iconBtn.editBtn:hover   { background: var(--color-info); }
+.iconBtn.deleteBtn:hover { background: var(--color-danger); }
+.iconBtn.viewBtn:hover   { background: var(--color-success); }
+
+/* ── Ficha de detalle modal ──────────────────────────────── */
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .detailGrid { grid-template-columns: 1fr; }
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.detailLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.detailValue {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  font-weight: 500;
+}
